@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arsip Publikasi BBGTK Jateng</title>
+  <meta name="description" content="Sistem Arsip Publikasi dan Repositori Folder BBGTK Provinsi Jawa Tengah.">
+
+  <!-- Open Graph untuk Preview WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Arsip Publikasi BBGTK Jateng">
+  <meta property="og:description" content="Sistem Arsip Publikasi dan Repositori Folder BBGTK Provinsi Jawa Tengah.">
+  <meta property="og:url" content="https://ifunfzhen.github.io/arsip-bbgtk/">
+  <meta property="og:image" content="https://ifunfzhen.github.io/arsip-bbgtk/logo.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <link rel="icon" type="image/png" href="https://ifunfzhen.github.io/arsip-bbgtk/logo.png">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-dashboard: #f8fafc;
+      --sidebar-bg: #ffffff;
+      --accent-blue: #0077e6;
+      --accent-hover: #0062c2;
+      --sidebar-active-bg: #e8f0fe;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    body { background-color: var(--bg-dashboard); color: var(--text-main); overflow-x: hidden; margin: 0; }
+    
+    .auth-wrapper { max-width: 440px; width: 100%; margin: 40px auto; background: #ffffff; padding: 40px 35px; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); border: 1px solid var(--border-color); text-align: center; }
+    .auth-logo-container { display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 24px; }
+    .auth-logo { height: 75px; width: auto; margin-bottom: 10px; object-fit: contain; }
+    
+    .auth-title { font-size: 20px; font-weight: 700; color: #1e293b; margin: 0 0 6px 0; }
+    .auth-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+    .auth-form { text-align: left; }
+    .auth-toggle { font-size: 13px; color: var(--accent-blue); font-weight: 600; cursor: pointer; text-decoration: underline; }
+    .auth-alert { padding: 10px; font-size: 12px; border-radius: 8px; margin-bottom: 15px; font-weight: 600; display: none; }
+    .auth-alert.error { background: #fef2f2; color: #ef4444; border: 1px solid #fca5a5; }
+    .auth-alert.success { background: #ecfdf5; color: #10b981; border: 1px solid #6ee7b7; }
+
+    .password-input-wrapper { position: relative; display: flex; align-items: center; }
+    .password-input-wrapper input { padding-right: 42px; }
+    .toggle-password-btn { position: absolute; right: 12px; background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; color: var(--text-muted); }
+    .toggle-password-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .remember-me-wrapper { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; font-size: 13px; color: #334155; flex-wrap: wrap; gap: 8px; }
+    .remember-me-wrapper label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 400; margin-bottom: 0; }
+    .remember-me-wrapper input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; accent-color: var(--accent-blue); border-radius: 4px; }
+
+    .phone-input-group { display: flex; align-items: center; border: 1px solid var(--border-color); border-radius: 10px; background: #fff; padding: 0 14px; }
+    .phone-prefix { font-weight: 600; font-size: 14px; color: var(--text-main); padding-right: 8px; }
+    .phone-input-group input { border: none !important; box-shadow: none !important; padding: 10px 0 !important; flex: 1; }
+
+    .form-label { font-size: 13px; font-weight: 600; color: #1e293b; margin-bottom: 6px; }
+    .form-control { border: 1px solid var(--border-color); border-radius: 10px; padding: 11px 16px; font-size: 0.9rem; background-color: #ffffff; width: 100%; outline: none; color: #1e293b; }
+    .form-control::placeholder { color: #94a3b8; font-weight: 400; }
+    .form-control:focus { border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(0, 119, 230, 0.12); }
+
+    .btn-primary { background-color: var(--accent-blue); border-color: var(--accent-blue); border-radius: 10px; font-weight: 600; padding: 12px 20px; font-size: 0.95rem; width: 100%; color: white; border: none; cursor: pointer; transition: background 0.2s; }
+    .btn-primary:hover { background-color: var(--accent-hover); }
+
+    .dashboard-container { display: flex; height: 100vh; min-height: 100vh; width: 100%; overflow: hidden; }
+    .sidebar { width: 280px; background-color: var(--sidebar-bg); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; position: fixed; top: 0; bottom: 0; left: 0; z-index: 100; padding: 20px 16px 0 16px; overflow-y: auto; }
+    .brand-logo-section { padding: 0 4px 20px 4px; border-bottom: 1px solid var(--border-color); margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+    .logo-img-sidebar { width: 100%; max-width: 210px; height: auto; object-fit: contain; }
+    
+    .sidebar-menu { list-style: none; padding: 0; margin: 0; flex: 1; }
+    .menu-category { font-size: 0.7rem; text-transform: uppercase; font-weight: 700; color: var(--text-muted); letter-spacing: 1px; margin: 20px 12px 8px 12px; }
+    .nav-custom-btn { width: 100%; background: transparent; border: none; padding: 12px 16px; border-radius: 10px; text-align: left; font-size: 0.9rem; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 12px; margin-bottom: 4px; transition: all 0.2s ease; }
+    .nav-custom-btn:hover { background-color: #f1f5f9; color: var(--accent-blue); }
+    .nav-custom-btn.active { background-color: var(--sidebar-active-bg); color: var(--accent-blue); }
+
+    .sidebar-user-footer { border-top: 1px solid var(--border-color); padding: 12px 0 18px 0; margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sidebar-user-info { display: flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer; }
+    .user-avatar-small { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1px solid var(--accent-blue); flex-shrink: 0; }
+    .sidebar-user-text { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 1px; }
+    .sidebar-username { font-size: 0.85rem; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; max-width: 100px; line-height: 1.15; margin-top: -2px; }
+    .sidebar-userrole { font-size: 0.75rem; color: var(--text-muted); display: block; line-height: 1.15; }
+    .btn-logout-sidebar { background: #ef4444; color: white; border: none; padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 600; cursor: pointer; flex-shrink: 0; }
+
+    .main-content { flex: 1; margin-left: 280px; padding: 14px 28px 0 28px; width: calc(100% - 280px); height: 100vh; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+    .top-breadcrumb { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    #tab-content-wrapper, .tab-pane-custom:not(.d-none) { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .card-dashboard { background: #ffffff; border: 1px solid var(--border-color); border-radius: 14px 14px 0 0; border-bottom: none; padding: 16px 22px 0 22px; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05); width: 100%; flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+    
+    .table-responsive { border: 1px solid var(--border-color); border-radius: 12px; background: #ffffff; overflow-x: auto; overflow-y: auto; flex: 1; min-height: 180px; max-height: none; width: 100%; -webkit-overflow-scrolling: touch; }
+    .table { margin: 0; width: 100%; border-collapse: separate; border-spacing: 0; min-width: 900px; }
+    .table thead th { position: sticky; top: 0; z-index: 10; background-color: #f8fafc !important; color: #334155; font-weight: 600; font-size: 0.85rem; padding: 14px 12px; border-bottom: 2px solid var(--border-color); white-space: nowrap; vertical-align: middle; cursor: pointer; user-select: none; }
+    .table thead th:hover { background-color: #f1f5f9 !important; color: var(--accent-blue); }
+    .table tbody td { padding: 14px 12px; font-size: 0.9rem; border-bottom: 1px solid #f1f5f9; color: #334155; background-color: #ffffff; vertical-align: middle; }
+    .table-hover tbody tr:hover { background-color: #f8fafc; }
+    
+    .text-path { 
+      font-size: 0.8rem; 
+      color: #334155; 
+      background: #f1f5f9;
+      padding: 3px 6px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+      white-space: nowrap; 
+      overflow: hidden; 
+      text-overflow: ellipsis; 
+      display: inline-block;
+      max-width: 220px;
+    }
+    .text-path:hover {
+      white-space: normal;
+      overflow: visible;
+      word-break: break-all;
+      max-width: none;
+      position: relative;
+      z-index: 20;
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .text-sumber {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+      color: #334155;
+    }
+
+    .btn-select-dropdown { background: #ffffff; border: 1px solid var(--border-color); border-radius: 8px; padding: 8px 12px; font-size: 0.85rem; text-align: left; color: var(--text-main); display: flex; justify-content: space-between; align-items: center; width: 100%; min-width: 140px; }
+    .dropdown-menu { border: 1px solid var(--border-color); border-radius: 12px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1); padding: 12px; max-height: 250px; overflow-y: auto; width: 100%; z-index: 1050; }
+    .form-check { display: flex; align-items: center; gap: 8px; margin: 0; padding-left: 1.5em; }
+    .form-check-label { font-size: 0.85rem; color: #334155; cursor: pointer; }
+    .btn-action { border-radius: 8px; font-size: 0.8rem; font-weight: 600; padding: 6px 14px; width: 80px; }
+
+    .pagination-container { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .pagination-container .page-btn { border: 1px solid var(--border-color); background-color: #ffffff; color: var(--text-main); padding: 4px 10px; font-size: 0.82rem; font-weight: 500; border-radius: 8px; cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 34px; font-variant-numeric: tabular-nums; }
+    .pagination-container .page-btn.active { background-color: var(--accent-blue); border-color: var(--accent-blue); color: #ffffff; font-weight: 600; }
+    .pagination-container .page-btn:disabled { color: #94a3b8; background-color: #f8fafc; border-color: #e2e8f0; cursor: not-allowed; }
+    .pagination-container .page-ellipsis { padding: 0 8px; color: var(--text-muted); font-size: 0.85rem; user-select: none; }
+    @media (min-width: 993px) {
+      .main-content { padding-bottom: 0 !important; }
+      #pane-hal2 .card-dashboard { padding-bottom: 0 !important; }
+      #pane-hal2 .d-flex.mt-auto.border-top { margin-bottom: 0 !important; padding-bottom: 10px !important; }
+    }
+
+    .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 1000; justify-content: center; align-items: center; padding: 16px; }
+    .modal-card { background: #fff; width: 100%; max-width: 450px; border-radius: 16px; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); position: relative; }
+    .modal-header { font-size: 16px; font-weight: 700; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; display: flex; justify-content: space-between; color: var(--text-main); align-items: center; }
+    .modal-close { cursor: pointer; font-size: 20px; color: var(--text-muted); border: none; background: none; }
+    
+    .profile-avatar-wrapper { position: relative; display: inline-block; width: 90px; height: 90px; margin-bottom: 10px; }
+    .profile-avatar-large { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent-blue); }
+
+    @media (max-width: 992px) {
+      .dashboard-container { flex-direction: column; height: auto; overflow: visible; }
+      .sidebar { width: 100%; position: relative; height: auto; bottom: auto; border-right: none; border-bottom: 1px solid var(--border-color); padding: 16px; overflow-y: visible; }
+      .main-content { margin-left: 0; padding: 16px; width: 100%; height: auto; overflow: visible; }
+      .table-responsive { max-height: 60vh; flex: none; }
+      .auth-wrapper { margin: 20px auto; padding: 25px 20px; width: 90%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HALAMAN AUTHENTICATION -->
+  <div class="auth-wrapper" id="authBox">
+    <div class="auth-logo-container">
+      <img class="auth-logo" alt="Logo Login" src="https://lh3.googleusercontent.com/d/1E1BXXHHCauaVHPiVMQPNfqRp_8YJd2FD">
+    </div>
+    
+    <h2 class="auth-title" id="authFormTitle">Arsip Publikasi BBGTK Jateng</h2>
+    <p class="auth-sub" id="authFormSub">BBGTK Provinsi Jawa Tengah</p>
+
+    <div class="auth-alert" id="authAlert"></div>
+
+    <!-- FORM LOGIN -->
+    <form class="auth-form" id="loginForm">
+      <div class="mb-3">
+        <label class="form-label">Nama Pengguna / Email</label>
+        <input type="text" id="loginName" class="form-control" placeholder="Masukkan nama pengguna atau email" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <div class="password-input-wrapper">
+          <input type="password" id="loginPassword" class="form-control" placeholder="Masukkan password" required>
+          <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('loginPassword', this)">
+            <svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="remember-me-wrapper">
+        <label><input type="checkbox" id="rememberMe"> Ingat Saya di Perangkat Ini</label>
+        <span class="auth-toggle" onclick="switchAuthMode('forgot')">Lupa Password?</span>
+      </div>
+
+      <button type="submit" class="btn btn-primary mb-3" id="btnLoginSubmit">Masuk</button>
+      <div style="text-align: center; margin-top: 15px;">
+        <span class="auth-toggle" onclick="switchAuthMode('register')">Belum punya akun? Daftar sekarang</span>
+      </div>
+    </form>
+
+    <!-- FORM DAFTAR USER BARU -->
+    <form class="auth-form" id="registerForm" style="display:none;">
+      <div class="mb-3">
+        <label class="form-label">Nama Lengkap</label>
+        <input type="text" id="regName" class="form-control" placeholder="Masukkan nama lengkap" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" id="regEmail" class="form-control" placeholder="Masukkan email aktif" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Nomor HP / WhatsApp</label>
+        <div class="phone-input-group">
+          <span class="phone-prefix">+62</span>
+          <input type="tel" id="regPhone" class="form-control" placeholder="812-3456-7890" maxlength="16" required oninput="formatIndonesianPhone(this)">
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <div class="password-input-wrapper">
+          <input type="password" id="regPass1" class="form-control" placeholder="Buat password" required>
+          <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('regPass1', this)">
+            <svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+          </button>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Konfirmasi Password</label>
+        <div class="password-input-wrapper">
+          <input type="password" id="regPass2" class="form-control" placeholder="Ulangi password" required>
+          <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('regPass2', this)">
+            <svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+          </button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary mb-3" id="btnRegSubmit">Daftar Akun Baru</button>
+      <div style="text-align: center; margin-top: 15px;">
+        <span class="auth-toggle" onclick="switchAuthMode('login')">Sudah punya akun? Masuk</span>
+      </div>
+    </form>
+
+    <!-- FORM LUPA PASSWORD -->
+    <form class="auth-form" id="forgotForm" style="display:none;">
+      <div class="mb-3">
+        <label class="form-label">Nama Pengguna / Email Terdaftar</label>
+        <input type="text" id="forgotEmail" class="form-control" placeholder="Masukkan nama atau email" required>
+      </div>
+      <button type="submit" class="btn btn-primary mb-3" id="btnForgotSubmit">Kirim Link Reset Password</button>
+      <div style="text-align: center; margin-top: 15px;">
+        <span class="auth-toggle" onclick="switchAuthMode('login')">Kembali ke Halaman Masuk</span>
+      </div>
+    </form>
+
+    <!-- FORM RESET PASSWORD -->
+    <form class="auth-form" id="resetForm" style="display:none;">
+      <div class="mb-3">
+        <label class="form-label">Password Baru</label>
+        <div class="password-input-wrapper">
+          <input type="password" id="resetPass1" class="form-control" placeholder="Masukkan password baru" required>
+          <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('resetPass1', this)">
+            <svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+          </button>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Konfirmasi Password Baru</label>
+        <div class="password-input-wrapper">
+          <input type="password" id="resetPass2" class="form-control" placeholder="Ulangi password baru" required>
+          <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('resetPass2', this)">
+            <svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+          </button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" id="btnResetSubmit">Simpan Password Baru</button>
+    </form>
+  </div>
+
+  <!-- UTAMA CONTAINER APLIKASI -->
+  <div class="dashboard-container" id="appMainContainer" style="display: none;">
+    <div class="sidebar">
+      <div class="brand-logo-section">
+        <img src="https://lh3.googleusercontent.com/d/1f-7ONTcaUrYfNm_XZ7xok9rMHAuIWZlc" alt="Logo Sidebar" class="logo-img-sidebar">
+      </div>
+      
+      <div class="menu-category">Menu Utama</div>
+      <ul class="sidebar-menu">
+        <li>
+          <button class="nav-custom-btn active" id="btn-menu-hal1" onclick="switchTab('hal1')"><span>📁</span> Master Keterangan</button>
+        </li>
+        <li>
+          <button class="nav-custom-btn" id="btn-menu-hal2" onclick="switchTab('hal2')"><span>📊</span> Data Repositori Folder</button>
+        </li>
+      </ul>
+
+      <div class="sidebar-user-footer">
+        <div class="sidebar-user-info" onclick="openProfileModal()" title="Klik untuk Ganti Foto Profil">
+          <img id="userHeaderAvatar" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="user-avatar-small" alt="Avatar">
+          <div class="sidebar-user-text">
+            <span id="sessionUserName" class="sidebar-username">User</span>
+            <span id="sessionUserRole" class="sidebar-userrole">Role</span>
+          </div>
+        </div>
+        <button type="button" class="btn-logout-sidebar" onclick="logoutApp()">Keluar</button>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="top-breadcrumb">
+        <span>Dashboard</span> &gt; <span id="breadcrumb-active">Master Keterangan</span>
+      </div>
+
+      <div id="tab-content-wrapper">
+        <div class="tab-pane-custom" id="pane-hal1">
+          <div class="card-dashboard">
+            <h4 class="fw-bold mb-1">Kelola Master Daftar Keterangan</h4>
+            <p class="text-muted small mb-4">Keterangan yang ditambahkan di sini otomatis akan menjadi opsi pilihan multi-checklist di Repositori Folder.</p>
+            
+            <div class="input-group mb-4" style="max-width: 500px;">
+              <input type="text" id="inputKeterangan" class="form-control" placeholder="Input teks keterangan baru...">
+              <button class="btn btn-primary" type="button" style="width: auto;" onclick="aksiTambahKeterangan()">Tambah Data</button>
+            </div>
+            
+            <div style="max-width: 500px;">
+              <h6 class="text-muted small fw-bold mb-3 text-uppercase" style="letter-spacing: 0.5px;">Daftar Aktif:</h6>
+              <ul class="list-group list-group-flush border rounded-3 overflow-hidden" id="listKeterangan"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane-custom d-none" id="pane-hal2">
+          <div class="card-dashboard">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+              <div>
+                <h4 class="fw-bold m-0">Daftar Berkas & Folder</h4>
+                <p class="text-muted small m-0 mt-1">Data langsung bersumber dari BigQuery secara instan</p>
+              </div>
+              
+              <div class="d-flex flex-wrap gap-2 align-items-center">
+                <div class="input-group position-relative" style="width: 280px; max-width: 100%;">
+                  <span class="input-group-text text-muted py-0">🔍</span>
+                  <input type="text" id="cariID" class="form-control pe-5" placeholder="Cari Semua Kolom..." oninput="aksiCariID()">
+                  <button type="button" id="btnHapusCari" class="btn position-absolute end-0 top-50 translate-middle-y text-muted border-0 bg-transparent d-none" style="z-index: 5; padding-right: 16px;" onclick="clearCariID()">✖</button>
+                </div>
+                <button class="btn btn-outline-secondary text-nowrap py-2 px-3" style="border-radius: 10px; font-size: 0.9rem;" onclick="muatHalaman2ServerSide(1)">🔄 Segarkan Data</button>
+              </div>
+            </div>
+            
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th scope="col" style="width: 5%;">No</th>
+                    <th scope="col" style="width: 12%;" onclick="aturSort('sumber')">Sumber <span id="sort-sumber" class="text-muted">↕</span></th>
+                    <th scope="col" style="width: 18%;" onclick="aturSort('nama_folder')">Nama Folder <span id="sort-nama_folder" class="text-muted">↕</span></th>
+                    <th scope="col" style="width: 23%;" onclick="aturSort('path_lengkap')">Path Lengkap <span id="sort-path_lengkap" class="text-muted">↕</span></th>
+                    <th scope="col" style="width: 7%;" onclick="aturSort('tahun')">Tahun <span id="sort-tahun" class="text-muted">↕</span></th>
+                    <th scope="col" style="width: 9%;" onclick="aturSort('bulan')">Bulan <span id="sort-bulan" class="text-muted">↕</span></th>
+                    <th scope="col" style="width: 10%;" onclick="aturSort('tanggal_dibuat')">Tanggal <span id="sort-tanggal_dibuat" class="text-muted">▼</span></th>
+                    <th scope="col" style="width: 6%;">Link</th>
+                    <th scope="col" style="width: 15%;" onclick="aturSort('keterangan')">Keterangan <span id="sort-keterangan" class="text-muted">↕</span></th>
+                    <th scope="col" style="width: 8%;" class="text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelFolder"></tbody>
+              </table>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-auto pt-2 pb-2 border-top bg-white" style="flex-shrink: 0; position: sticky; bottom: 0; z-index: 15;">
+              <div class="text-muted small" id="infoHalaman">Menampilkan 0 data</div>
+              <div class="pagination-container justify-content-end" id="paginationWrapper"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PENGATURAN PROFIL -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span>Pengaturan Profil & Foto</span>
+        <button type="button" class="modal-close" onclick="closeProfileModal()">✕</button>
+      </div>
+      <div style="text-align: center; padding: 10px 0;">
+        <div class="profile-avatar-wrapper">
+          <img id="profileModalAvatar" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="profile-avatar-large" alt="Avatar">
+        </div>
+        <p class="small text-muted mb-3" id="profileModalNameEmail">Nama (Role)</p>
+        <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary py-2 px-3" style="font-size: 0.85rem; width: auto;" onclick="document.getElementById('inputProfilePhoto').click()">📁 Unggah Foto Baru</button>
+          <button type="button" class="btn btn-outline-danger py-2 px-3" style="font-size: 0.85rem; border-radius: 10px;" onclick="handleDeleteProfilePhoto()">🗑️ Hapus</button>
+        </div>
+        <input type="file" id="inputProfilePhoto" accept="image/*" style="display:none;" onchange="handleProfilePhotoUpload(event)">
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+    <div id="liveToast" class="toast align-items-center text-white border-0 rounded-3 shadow" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body fw-medium" id="toastMessage">Data berhasil disimpan!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    let currentUserRole = null;
+    let currentUserName = '';
+    let currentUserEmail = '';
+    let currentUserPhone = '';
+    let currentUserPhotoUrl = '';
+    const API_URL = "https://script.google.com/macros/s/AKfycbyH7_XnhnJZvV5BbaNqoq8drJjRHJxSTtTY9JoFUI1rsM7ClYu1Z1ODHqjj6Gwbp_JI/exec";
+    const urlParams = new URLSearchParams(window.location.search);
+    const activeResetToken = urlParams.get("token") || "";
+
+    async function callApi(action, payload = {}) {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: action, ...payload })
+      });
+      const text = await response.text();
+      try {
+        return JSON.parse(text);
+      } catch (err) {
+        throw new Error("Respons server bukan JSON valid (cek deployment Who has access: Anyone).");
+      }
+    }
+    const REMEMBER_KEY = "BBGTK_SAVED_LOGIN_CREDENTIALS_FOLDER_APP";
+
+    let currentSortColumn = "tanggal_dibuat";
+    let currentSortDirection = "DESC";
+
+    function aturSort(kolom) {
+      if (currentSortColumn === kolom) {
+        currentSortDirection = currentSortDirection === "ASC" ? "DESC" : "ASC";
+      } else {
+        currentSortColumn = kolom;
+        currentSortDirection = "ASC";
+      }
+      
+      const kolomList = ['sumber', 'nama_folder', 'path_lengkap', 'tahun', 'bulan', 'tanggal_dibuat', 'keterangan'];
+      kolomList.forEach(k => {
+        const el = document.getElementById(`sort-${k}`);
+        if (el) el.innerText = "↕";
+      });
+      
+      const aktifEl = document.getElementById(`sort-${kolom}`);
+      if (aktifEl) aktifEl.innerText = currentSortDirection === "ASC" ? "▲" : "▼";
+      
+      muatHalaman2ServerSide(1);
+    }
+
+    function getSessionToken() {
+      let token = localStorage.getItem("app_session_token");
+      if (!token) {
+        token = 'sess_' + Math.random().toString(36).substring(2) + Date.now().toString(36);
+        localStorage.setItem("app_session_token", token);
+      }
+      return token;
+    }
+
+    const SESSION_TOKEN = getSessionToken();
+    let masterKeterangan = [];
+    let halamanSekarang = 1;
+    const barisPerHalaman = 10;
+    let searchKeyword = "";
+    let searchTimer = null;
+    let dataHalaman2SudahDimuat = false;
+
+    const svgEyeOpen = `<svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
+    const svgEyeSlash = `<svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`;
+
+    function formatIndonesianPhone(input) {
+      let value = input.value.replace(/\D/g, '');
+      if (value.startsWith('0')) value = value.substring(1);
+      else if (value.startsWith('62')) value = value.substring(2);
+
+      let formatted = '';
+      if (value.length > 0) {
+        formatted = value.substring(0, 3);
+        if (value.length > 3) formatted += '-' + value.substring(3, 7);
+        if (value.length > 7) formatted += '-' + value.substring(7, 11);
+      }
+      input.value = formatted;
+    }
+
+    function fillSavedCredentials() {
+      const savedCred = localStorage.getItem(REMEMBER_KEY);
+      if (savedCred) {
+        try {
+          const credObj = JSON.parse(savedCred);
+          if (credObj.username) document.getElementById('loginName').value = credObj.username;
+          if (credObj.password) document.getElementById('loginPassword').value = credObj.password;
+          document.getElementById('rememberMe').checked = true;
+        } catch(e) {}
+      }
+    }
+
+    function checkSavedSession() {
+      const savedRole = sessionStorage.getItem('app_user_role');
+      const savedName = sessionStorage.getItem('app_user_name');
+      const savedEmail = sessionStorage.getItem('app_user_email');
+      const savedPhone = sessionStorage.getItem('app_user_phone');
+      const savedPhoto = sessionStorage.getItem('app_user_photo');
+
+      if (savedRole && savedName) {
+        currentUserRole = savedRole;
+        currentUserName = savedName;
+        currentUserEmail = savedEmail || '';
+        currentUserPhone = savedPhone || '';
+        currentUserPhotoUrl = savedPhoto || '';
+        launchApp();
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+      fillSavedCredentials();
+      if (activeResetToken && activeResetToken !== 'null' && activeResetToken !== '') {
+        switchAuthMode('reset');
+      } else {
+        checkSavedSession();
+      }
+    });
+
+    function togglePasswordVisibility(inputId, btnElem) {
+      const inputElem = document.getElementById(inputId);
+      if (inputElem.type === 'password') {
+        inputElem.type = 'text';
+        btnElem.innerHTML = svgEyeOpen;
+      } else {
+        inputElem.type = 'password';
+        btnElem.innerHTML = svgEyeSlash;
+      }
+    }
+
+    function switchAuthMode(mode) {
+      hideAuthAlert();
+      const isLogin = mode === 'login';
+      const isRegister = mode === 'register';
+      const isForgot = mode === 'forgot';
+      const isReset = mode === 'reset';
+
+      if (isLogin) {
+        document.getElementById('authFormTitle').innerText = "Arsip Publikasi BBGTK Jateng";
+        document.getElementById('authFormSub').innerText = "BBGTK Provinsi Jawa Tengah";
+      } else if (isRegister) {
+        document.getElementById('authFormTitle').innerText = "Pendaftaran User Baru";
+        document.getElementById('authFormSub').innerText = "BBGTK Provinsi Jawa Tengah";
+      } else if (isForgot) {
+        document.getElementById('authFormTitle').innerText = "Lupa Password";
+        document.getElementById('authFormSub').innerText = "BBGTK Provinsi Jawa Tengah";
+      } else if (isReset) {
+        document.getElementById('authFormTitle').innerText = "Reset Password Baru";
+        document.getElementById('authFormSub').innerText = "BBGTK Provinsi Jawa Tengah";
+      }
+
+      document.getElementById('loginForm').style.display = isLogin ? "block" : "none";
+      document.getElementById('registerForm').style.display = isRegister ? "block" : "none";
+      document.getElementById('forgotForm').style.display = isForgot ? "block" : "none";
+      document.getElementById('resetForm').style.display = isReset ? "block" : "none";
+    }
+
+    function showAuthAlert(msg, isSuccess = false) {
+  const alertBox = document.getElementById('authAlert');
+  const safeMsg = (msg && String(msg).trim() !== "" && msg !== "undefined")
+    ? String(msg)
+    : (isSuccess ? "Proses berhasil." : "Terjadi kesalahan pada server. Cek izin akses atau deployment Apps Script.");
+  alertBox.className = "auth-alert " + (isSuccess ? "success" : "error");
+  alertBox.innerText = safeMsg;
+  alertBox.style.display = "block";
+}
+
+    function hideAuthAlert() { document.getElementById('authAlert').style.display = "none"; }
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      hideAuthAlert();
+      const nameVal = document.getElementById('loginName').value;
+      const passVal = document.getElementById('loginPassword').value;
+      const isRemember = document.getElementById('rememberMe').checked;
+
+      document.getElementById('btnLoginSubmit').innerText = "Memeriksa...";
+      callApi("checkLogin", { identifier: nameVal, password: passVal })
+        .then(function(res) {
+          document.getElementById('btnLoginSubmit').innerText = "Masuk";
+          if (res.success) {
+            currentUserRole = res.role;
+            currentUserName = res.name;
+            currentUserEmail = res.email || '';
+            currentUserPhone = res.phone || '';
+            currentUserPhotoUrl = res.photoUrl || '';
+
+            sessionStorage.setItem('app_user_role', res.role);
+            sessionStorage.setItem('app_user_name', res.name);
+            sessionStorage.setItem('app_user_email', currentUserEmail);
+            sessionStorage.setItem('app_user_phone', currentUserPhone);
+            sessionStorage.setItem('app_user_photo', currentUserPhotoUrl);
+
+            if (isRemember) {
+              localStorage.setItem(REMEMBER_KEY, JSON.stringify({ username: nameVal, password: passVal }));
+            } else {
+              localStorage.removeItem(REMEMBER_KEY);
+            }
+            launchApp();
+         } else {
+  showAuthAlert(res && res.message ? res.message : "Login gagal: respons server tidak memuat pesan error.");
+}
+        })
+        .catch(function(err) {
+          document.getElementById('btnLoginSubmit').innerText = "Masuk";
+          showAuthAlert("Gagal terhubung ke server: " + err.message);
+        });
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      hideAuthAlert();
+      const nameVal = document.getElementById('regName').value;
+      const emailVal = document.getElementById('regEmail').value;
+      const rawPhoneDigits = document.getElementById('regPhone').value.replace(/\D/g, '');
+      if (!rawPhoneDigits || rawPhoneDigits.length < 8) {
+        showAuthAlert("Nomor HP tidak valid! Masukkan minimal 8-12 digit.");
+        return;
+      }
+      const fullPhoneVal = '+62' + rawPhoneDigits;
+      const pass1Val = document.getElementById('regPass1').value;
+      const pass2Val = document.getElementById('regPass2').value;
+
+      if (pass1Val !== pass2Val) {
+        showAuthAlert("Konfirmasi password tidak cocok!");
+        return;
+      }
+
+      document.getElementById('btnRegSubmit').innerText = "Mendaftarkan...";
+      callApi("registerUser", { nama: nameVal, email: emailVal, phone: fullPhoneVal, password: pass1Val })
+        .then(function(res) {
+          document.getElementById('btnRegSubmit').innerText = "Daftar Akun Baru";
+          if (res.success) {
+            showAuthAlert(res.message, true);
+            setTimeout(() => { document.getElementById('registerForm').reset(); switchAuthMode('login'); }, 1500);
+          } else {
+            showAuthAlert(res.message);
+          }
+        })
+        .catch(function(err) {
+          document.getElementById('btnRegSubmit').innerText = "Daftar Akun Baru";
+          showAuthAlert("Gagal mendaftar: " + err.message);
+        });
+    });
+
+    document.getElementById('forgotForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      hideAuthAlert();
+      const emailVal = document.getElementById('forgotEmail').value;
+      document.getElementById('btnForgotSubmit').innerText = "Mengirim Email...";
+      callApi("sendPasswordResetLink", { email: emailVal })
+        .then(function(res) {
+          document.getElementById('btnForgotSubmit').innerText = "Kirim Link Reset Password";
+          if (res.success) {
+            showAuthAlert(res.message, true);
+            document.getElementById('forgotForm').reset();
+          } else {
+            showAuthAlert(res.message);
+          }
+        })
+        .catch(function(err) {
+          document.getElementById('btnForgotSubmit').innerText = "Kirim Link Reset Password";
+          showAuthAlert("Gagal mengirim email: " + err.message);
+        });
+    });
+
+    document.getElementById('resetForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      hideAuthAlert();
+      const pass1Val = document.getElementById('resetPass1').value;
+      const pass2Val = document.getElementById('resetPass2').value;
+
+      if (pass1Val !== pass2Val) {
+        showAuthAlert("Konfirmasi password baru tidak cocok!");
+        return;
+      }
+
+      document.getElementById('btnResetSubmit').innerText = "Memperbarui...";
+      callApi("executePasswordReset", { token: activeResetToken, newPassword: pass1Val })
+        .then(function(res) {
+          document.getElementById('btnResetSubmit').innerText = "Simpan Password Baru";
+          if (res.success) {
+            showAuthAlert(res.message, true);
+            setTimeout(() => { window.location.href = window.location.pathname; }, 2000);
+          } else {
+            showAuthAlert(res.message);
+          }
+        })
+        .catch(function(err) {
+          document.getElementById('btnResetSubmit').innerText = "Simpan Password Baru";
+          showAuthAlert("Gagal reset password: " + err.message);
+        });
+    });
+
+    function launchApp() {
+      document.getElementById('authBox').style.display = "none";
+      document.getElementById('appMainContainer').style.display = "flex";
+      document.getElementById('sessionUserName').innerText = currentUserName;
+      document.getElementById('sessionUserRole').innerText = currentUserRole === 'admin' ? "Admin" : "User";
+      updateAvatarImages(currentUserPhotoUrl);
+
+      muatDaftarKeterangan();
+
+      setTimeout(function() {
+        if (!dataHalaman2SudahDimuat) muatHalaman2ServerSide(1);
+      }, 50);
+    }
+
+    function updateAvatarImages(url) {
+      const finalUrl = (url && url.trim() !== "") ? url : "https://cdn-icons-png.flaticon.com/512/149/149071.png";
+      document.getElementById('userHeaderAvatar').src = finalUrl;
+      document.getElementById('profileModalAvatar').src = finalUrl;
+    }
+
+    function openProfileModal() {
+      document.getElementById('profileModalNameEmail').innerText = `${currentUserName} (${currentUserRole.toUpperCase()})`;
+      document.getElementById('profileModal').style.display = 'flex';
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal').style.display = 'none';
+    }
+
+    function handleProfilePhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const base64Data = evt.target.result;
+        callApi("updateUserProfilePhoto", {
+          username: currentUserName,
+          base64Data: base64Data,
+          fileName: file.name,
+          role: currentUserRole
+        }).then(function(res) {
+          if (res && res.success) {
+            showToast(res.message, 'success');
+            currentUserPhotoUrl = res.photoUrl;
+            sessionStorage.setItem('app_user_photo', currentUserPhotoUrl);
+            updateAvatarImages(currentUserPhotoUrl);
+            closeProfileModal();
+          } else {
+            showToast("Gagal mengunggah foto: " + (res.message || ""), 'error');
+          }
+        }).catch(function(err) {
+          showToast("Gagal mengunggah foto: " + err.message, 'error');
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleDeleteProfilePhoto() {
+      if (!confirm("Apakah Anda yakin ingin menghapus foto profil ini?")) return;
+
+      callApi("deleteUserProfilePhoto", { username: currentUserName, role: currentUserRole })
+        .then(function(res) {
+          if (res && res.success) {
+            showToast(res.message, 'success');
+            currentUserPhotoUrl = '';
+            sessionStorage.setItem('app_user_photo', '');
+            updateAvatarImages('');
+            closeProfileModal();
+          } else {
+            showToast("Gagal menghapus foto.", 'error');
+          }
+        })
+        .catch(function(err) {
+          showToast("Gagal menghapus foto: " + err.message, 'error');
+        });
+    }
+
+    function logoutApp() {
+      currentUserRole = null;
+      currentUserName = '';
+      currentUserEmail = '';
+      currentUserPhone = '';
+      currentUserPhotoUrl = '';
+      sessionStorage.clear();
+      document.getElementById('authBox').style.display = "block";
+      document.getElementById('appMainContainer').style.display = "none";
+      fillSavedCredentials();
+      switchAuthMode('login');
+    }
+
+    function switchTab(targetTab) {
+      document.getElementById('pane-hal1').classList.add('d-none');
+      document.getElementById('pane-hal2').classList.add('d-none');
+      document.getElementById('btn-menu-hal1').classList.remove('active');
+      document.getElementById('btn-menu-hal2').classList.remove('active');
+
+      if(targetTab === 'hal1') {
+        document.getElementById('pane-hal1').classList.remove('d-none');
+        document.getElementById('btn-menu-hal1').classList.add('active');
+        document.getElementById('breadcrumb-active').innerText = "Master Keterangan";
+      } else {
+        document.getElementById('pane-hal2').classList.remove('d-none');
+        document.getElementById('btn-menu-hal2').classList.add('active');
+        document.getElementById('breadcrumb-active').innerText = "Data Repositori Folder";
+        if (!dataHalaman2SudahDimuat) {
+          muatHalaman2ServerSide(1);
+        }
+      }
+    }
+
+    function showToast(pesan, tipe = 'success') {
+      const toastEl = document.getElementById('liveToast');
+      toastEl.className = `toast align-items-center text-white border-0 rounded-3 shadow ${tipe === 'success' ? 'bg-success' : 'bg-danger'}`;
+      document.getElementById("toastMessage").innerText = pesan;
+      new bootstrap.Toast(toastEl, { delay: 3000 }).show();
+    }
+
+    function muatDaftarKeterangan() {
+      callApi("getDaftarKeterangan").then(function(data) {
+        masterKeterangan = Array.isArray(data) ? data : (data.data || []);
+        const list = document.getElementById("listKeterangan");
+        list.innerHTML = "";
+        if(masterKeterangan.length === 0) {
+          list.innerHTML = "<li class='list-group-item text-muted text-center py-3 small'>Belum ada data keterangan.</li>";
+          return;
+        }
+        masterKeterangan.forEach(function(item) {
+          list.innerHTML += `
+            <li class="list-group-item d-flex justify-content-between align-items-center py-2 px-3">
+              <span class="small fw-medium">${escapeHtml(item)}</span>
+              <button class="btn btn-link text-danger btn-sm text-decoration-none p-0" onclick="aksiHapusKeterangan('${String(item).replace(/'/g, "\\'")}')">Hapus</button>
+            </li>
+          `;
+        });
+      });
+    }
+
+    function aksiTambahKeterangan() {
+      const input = document.getElementById("inputKeterangan");
+      const nilai = input.value.trim();
+      if(!nilai) return alert("Teks keterangan tidak boleh kosong!");
+      input.value = "";
+      callApi("tambahKeterangan", { nilai: nilai }).then(function(res) {
+        masterKeterangan = res.data || [];
+        muatDaftarKeterangan();
+        muatHalaman2ServerSide(halamanSekarang);
+        showToast(res.pesan, res.status === "duplikat" ? 'error' : 'success');
+      });
+    }
+
+    function aksiHapusKeterangan(teks) {
+      if(confirm(`Apakah Anda yakin ingin menghapus "${teks}" dari daftar master?`)) {
+        callApi("hapusKeterangan", { teks: teks }).then(function(data) {
+          masterKeterangan = Array.isArray(data) ? data : (data.data || []);
+          muatDaftarKeterangan();
+          muatHalaman2ServerSide(halamanSekarang);
+          showToast("Keterangan berhasil dihapus!", "success");
+        });
+      }
+    }
+
+    function muatHalaman2ServerSide(page) {
+      halamanSekarang = page;
+      const tbody = document.getElementById("tabelFolder");
+
+      tbody.innerHTML = `<tr><td colspan="10" class="text-center p-5">
+        <div class="spinner-border text-primary spinner-border-sm" role="status"></div>
+        <div class="mt-2 text-muted small">Memuat data...</div>
+      </td></tr>`;
+
+      callApi("getInitialFolderPage", {
+        page: page,
+        limit: barisPerHalaman,
+        keyword: searchKeyword,
+        sortField: currentSortColumn,
+        sortDir: currentSortDirection
+      })
+      .then(function(res) {
+        masterKeterangan = res.masterKeterangan || masterKeterangan || [];
+        dataHalaman2SudahDimuat = true;
+        renderTabelServerSide(res.data || [], page);
+        renderPaginationServerSide(res.totalData || 0);
+      })
+      .catch(function(err) {
+        dataHalaman2SudahDimuat = false;
+        tbody.innerHTML = `<tr><td colspan="10" class="text-center py-4 text-danger small">
+          Gagal memuat data: ${escapeHtml(err && err.message ? err.message : "Terjadi kesalahan")}
+        </td></tr>`;
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value == null ? "" : value)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatTanggalId(val) {
+      if (!val) return "-";
+      const str = String(val).trim();
+      const match = str.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+      if (match) {
+        const dd = match[3].padStart(2, "0");
+        const mm = match[2].padStart(2, "0");
+        const yyyy = match[1];
+        return `${dd}-${mm}-${yyyy}`;
+      }
+      return str;
+    }
+
+    function renderTabelServerSide(dataList, page) {
+      const tbody = document.getElementById("tabelFolder");
+
+      if(!dataList || dataList.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='10' class='text-center py-4 text-muted small'>Tidak ada data folder yang sesuai ditemukan.</td></tr>";
+        document.getElementById("infoHalaman").innerText = "Menampilkan 0 data";
+        document.getElementById("paginationWrapper").innerHTML = "";
+        return;
+      }
+
+      const indeksMulai = (page - 1) * barisPerHalaman;
+
+      const html = dataList.map((row, index) => {
+        const nomorUrutNyata = indeksMulai + index + 1;
+        let dropdownHtml = `<div class="dropdown">
+          <button class="btn btn-select-dropdown text-truncate" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" id="btnDrop-${row.rowNum}">
+            <span class="text-truncate">${escapeHtml(row.keterangan && row.keterangan.length ? row.keterangan.join(", ") : "-- Pilih Keterangan --")}</span>
+            <small class="text-muted ms-1" style="font-size: 0.65rem;">▼</small>
+          </button>
+          <ul class="dropdown-menu" aria-labelledby="btnDrop-${row.rowNum}">`;
+
+        if(!masterKeterangan.length) {
+          dropdownHtml += `<li class="text-muted small text-center py-2">Belum ada master keterangan</li>`;
+        } else {
+          masterKeterangan.forEach(function(ket) {
+            const isChecked = row.keterangan && row.keterangan.includes(ket) ? "checked" : "";
+            dropdownHtml += `<li><label class="form-check">
+              <input class="form-check-input chk-${row.rowNum}" type="checkbox" value="${escapeHtml(ket)}" ${isChecked}>
+              <span class="form-check-label">${escapeHtml(ket)}</span>
+            </label></li>`;
+          });
+        }
+
+        dropdownHtml += `</ul></div>`;
+
+        const statusSudahDiisi = row.keterangan && row.keterangan.length > 0;
+        const safeId = String(row.id || "").replace(/'/g, "\\'");
+        const safeNama = String(row.nama || "").replace(/'/g, "\\'");
+        const safeLink = String(row.link || "").replace(/'/g, "\\'");
+
+        return `<tr>
+          <td><strong class="text-secondary">${nomorUrutNyata}</strong></td>
+          <td><span class="text-sumber font-monospace" style="font-size: 0.75rem !important;" title="${escapeHtml(row.sumber || '')}">${escapeHtml(row.sumber || '-')}</span></td>
+          <td><span class="text-path" title="${escapeHtml(row.nama || '')}">${escapeHtml(row.nama || '-')}</span></td>
+          <td><span class="text-path" title="${escapeHtml(row.path || '')}">${escapeHtml(row.path || '-')}</span></td>
+          <td><span class="badge bg-light text-dark border px-2 py-1">${escapeHtml(row.tahun)}</span></td>
+          <td><span class="fw-semibold text-dark">${escapeHtml(row.bulan)}</span></td>
+          <td><span class="text-dark" style="white-space: nowrap;">${escapeHtml(formatTanggalId(row.tanggal))}</span></td>
+          <td><a href="${escapeHtml(row.link || '#')}" target="_blank" rel="noopener" class="btn btn-link btn-sm fw-bold p-0 text-decoration-none">Buka ↗</a></td>
+          <td>${dropdownHtml}</td>
+          <td class="text-center">
+            <button class="btn ${statusSudahDiisi ? 'btn-outline-secondary' : 'btn-primary'} btn-sm btn-action"
+              id="btnSave-${row.rowNum}"
+              onclick="aksiSimpanBaris(${row.rowNum}, '${safeId}', '${safeNama}', '${safeLink}')">
+              ${statusSudahDiisi ? 'Ubah' : 'Simpan'}
+            </button>
+          </td>
+        </tr>`;
+      }).join("");
+
+      tbody.innerHTML = html;
+
+      const indeksSelesai = indeksMulai + dataList.length;
+      document.getElementById("infoHalaman").innerText =
+        `Menampilkan ${indeksMulai + 1} - ${indeksSelesai} data`;
+    }
+
+    function renderPaginationServerSide(totalData) {
+      const wrapper = document.getElementById("paginationWrapper");
+      wrapper.innerHTML = "";
+
+      const totalHalaman = Math.ceil(totalData / barisPerHalaman);
+      if (totalHalaman <= 1) return;
+
+      const addBtn = (text, page, disabled, active) => {
+        const btn = document.createElement("button");
+        btn.className = `page-btn ${active ? "active" : ""}`;
+        btn.innerText = text;
+        btn.disabled = disabled;
+        btn.onclick = () => muatHalaman2ServerSide(page);
+        wrapper.appendChild(btn);
+      };
+
+      addBtn("Sebelumnya", halamanSekarang - 1, halamanSekarang === 1, false);
+
+      let startPage = Math.max(1, halamanSekarang - 2);
+      let endPage = Math.min(totalHalaman, halamanSekarang + 2);
+
+      if (startPage > 1) {
+        addBtn(1, 1, false, 1 === halamanSekarang);
+        if (startPage > 2) {
+          const ellipsis = document.createElement("span");
+          ellipsis.className = "page-ellipsis";
+          ellipsis.innerText = "...";
+          wrapper.appendChild(ellipsis);
+        }
+      }
+
+      for (let i = startPage; i <= endPage; i++) {
+        addBtn(i, i, false, i === halamanSekarang);
+      }
+
+      if (endPage < totalHalaman) {
+        if (endPage < totalHalaman - 1) {
+          const ellipsis = document.createElement("span");
+          ellipsis.className = "page-ellipsis";
+          ellipsis.innerText = "...";
+          wrapper.appendChild(ellipsis);
+        }
+        addBtn(totalHalaman, totalHalaman, false, totalHalaman === halamanSekarang);
+      }
+
+      addBtn("Selanjutnya", halamanSekarang + 1, halamanSekarang >= totalHalaman, false);
+    }
+
+    function normalizeSearchKeyword(raw) {
+      const trimmed = String(raw || "").trim();
+      const match = trimmed.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+      if (match) {
+        const dd = match[1].padStart(2, "0");
+        const mm = match[2].padStart(2, "0");
+        const yyyy = match[3];
+        return `${yyyy}-${mm}-${dd}`;
+      }
+      return trimmed;
+    }
+
+    function aksiCariID() {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        const rawVal = document.getElementById("cariID").value.trim();
+        searchKeyword = normalizeSearchKeyword(rawVal);
+        document.getElementById("btnHapusCari").classList.toggle("d-none", rawVal === "");
+        muatHalaman2ServerSide(1);
+      }, 300);
+    }
+
+    function clearCariID() {
+      document.getElementById("cariID").value = "";
+      document.getElementById("btnHapusCari").classList.add("d-none");
+      searchKeyword = "";
+      muatHalaman2ServerSide(1);
+    }
+
+    function aksiSimpanBaris(rowNum, folderId, namaFolder, linkFolder) {
+      const checkboxes = document.querySelectorAll(`.chk-${rowNum}:checked`);
+      let nilaiTerpilih = Array.from(checkboxes).map(cb => cb.value);
+
+      const btnSimpan = document.getElementById(`btnSave-${rowNum}`);
+      btnSimpan.innerText = "⏳...";
+      btnSimpan.disabled = true;
+
+      callApi("updateKeterangan", {
+        rowNum: rowNum,
+        nilaiTerpilih: nilaiTerpilih,
+        folderId: folderId,
+        namaFolder: namaFolder,
+        linkFolder: linkFolder,
+        token: SESSION_TOKEN
+      }).then(function(res) {
+        showToast(res.message || res, 'success');
+
+        const dropBtnSpan = document.querySelector(`#btnDrop-${rowNum} span`);
+        if (dropBtnSpan) {
+          dropBtnSpan.innerText = nilaiTerpilih.length > 0 ? nilaiTerpilih.join(", ") : "-- Pilih Keterangan --";
+        }
+
+        btnSimpan.innerText = "Ubah";
+        btnSimpan.className = "btn btn-outline-secondary btn-sm btn-action";
+        btnSimpan.disabled = false;
+      }).catch(function(err) {
+        alert("Gagal menyimpan data: " + err.message);
+        btnSimpan.innerText = "Simpan";
+        btnSimpan.disabled = false;
+      });
+    }
+  </script>
+</body>
+</html>
