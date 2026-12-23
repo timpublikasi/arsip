@@ -420,7 +420,7 @@
     let currentUserEmail = '';
     let currentUserPhone = '';
     let currentUserPhotoUrl = '';
-    const API_URL = "https://script.google.com/macros/s/AKfycbyH7_XnhnJZvV5BbaNqoq8drJjRHJxSTtTY9JoFUI1rsM7ClYu1Z1ODHqjj6Gwbp_JI/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbxJE4Uuo4av87UrunGS-3vEjmz-VlfDoVLOn-TTz4QC1kW6CnqmNCOBWY-3xgIZmnVO/exec";
     const urlParams = new URLSearchParams(window.location.search);
     const activeResetToken = urlParams.get("token") || "";
 
